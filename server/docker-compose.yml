@@ -1,0 +1,50 @@
+# Two slots for one website. deploy/deploy.sh fills the idle slot, checks it and stops the other.
+# Nginx knows both ports and uses the one that answers. Neither is reachable from the internet.
+#   blue   127.0.0.1:3400
+#   green  127.0.0.1:3401
+name: qaren-website
+
+x-site: &site
+  env_file: .env
+  init: true
+  restart: unless-stopped
+  read_only: true
+  tmpfs:
+    - /tmp
+    - /app/.next/cache:uid=1000,gid=1000
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  mem_limit: 512m
+  pids_limit: 200
+  stop_grace_period: 15s
+  healthcheck:
+    test: [CMD, wget, -q, -O, /dev/null, 'http://127.0.0.1:3000/api/health']
+    interval: 5s
+    timeout: 5s
+    retries: 6
+  logging:
+    driver: json-file
+    options:
+      max-size: 10m
+      max-file: '5'
+
+services:
+  blue:
+    <<: *site
+    image: ${BLUE_IMAGE:-qaren-website:none}
+    pull_policy: never
+    ports: ['127.0.0.1:3400:3000']
+
+  green:
+    <<: *site
+    image: ${GREEN_IMAGE:-qaren-website:none}
+    pull_policy: never
+    ports: ['127.0.0.1:3401:3000']
+
+  # Tries a release out of Nginx's reach before it gets a slot.
+  trial:
+    <<: *site
+    image: ${TRIAL_IMAGE:-qaren-website:none}
+    pull_policy: never
+    restart: 'no'
+    profiles: [trial]

@@ -1,0 +1,208 @@
+# Standard tests, then Comprehensive tests, then deployment. Each stage needs the one before.
+# The image built in Standard is the one the browsers test and the one the server runs.
+#
+# Pull requests run the same tests and never deploy. Setup: docs/deployment.md.
+name: Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: pipeline-${{ github.ref }}
+  # A deployment is never interrupted. A newer push to main waits for it.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: qaren-website:${{ github.sha }}
+
+jobs:
+  checks:
+    name: Lint, types and unit tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test:unit
+      - run: npm run audit:deps
+
+  build:
+    name: Production build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          load: true
+          tags: ${{ env.IMAGE }}
+          build-args: RELEASE=${{ github.sha }}
+          provenance: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - run: docker save "$IMAGE" | gzip > image.tar.gz
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: image
+          path: image.tar.gz
+          compression-level: 0
+          retention-days: 3
+
+  # The two gates have fixed names for the branch ruleset. They run even when a job before them
+  # failed, because GitHub counts a skipped required check as passed.
+  standard:
+    name: Standard
+    if: always()
+    needs: [checks, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    env:
+      PASSED: ${{ needs.checks.result == 'success' && needs.build.result == 'success' }}
+    steps:
+      - run: test "$PASSED" = true
+
+  browsers:
+    name: Browser tests (${{ matrix.project }})
+    needs: standard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { project: desktop-chromium, engine: chromium }
+          - { project: desktop-firefox, engine: firefox }
+          - { project: desktop-webkit, engine: webkit }
+          - { project: mobile-chromium, engine: chromium }
+          - { project: mobile-webkit, engine: webkit }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: image
+      - name: Start the image that will be deployed
+        run: |
+          docker load --input image.tar.gz
+          docker run --detach --name website --network host --read-only \
+            --tmpfs /tmp --tmpfs /app/.next/cache:uid=1000,gid=1000 \
+            --cap-drop ALL --security-opt no-new-privileges:true --memory 512m \
+            --env PORT=3400 --env RESEND_API_URL=http://127.0.0.1:3499/emails \
+            --env RESEND_API_KEY=test --env DEMO_REQUEST_FROM=website@example.test \
+            --env DEMO_REQUEST_TO=demos@example.test "$IMAGE"
+          curl --fail --silent --show-error --retry 20 --retry-delay 1 --retry-all-errors \
+            http://127.0.0.1:3400/api/health
+      - run: npx playwright test --project=${{ matrix.project }}
+        env:
+          PLAYWRIGHT_BASE_URL: http://127.0.0.1:3400
+      - if: failure()
+        run: docker logs website
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: report-${{ matrix.project }}
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7
+
+  comprehensive:
+    name: Comprehensive
+    if: always()
+    needs: [standard, browsers]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    env:
+      PASSED: ${{ needs.standard.result == 'success' && needs.browsers.result == 'success' }}
+    steps:
+      - run: test "$PASSED" = true
+
+  # Runs only for main of the original repository, never for a pull request or a fork, and only
+  # once the repository variable DEPLOY_ENABLED is true. The address and user of the server are
+  # secrets because the logs of a public repository are public.
+  deploy:
+    name: Deploy
+    needs: [standard, comprehensive]
+    if: >-
+      github.repository == 'Qaren-ai/qaren-website' && github.ref == 'refs/heads/main' &&
+      github.event_name != 'pull_request' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://qaren.ca
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: image
+      - name: Prepare SSH
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" | tr -d '\r' | install -m 600 /dev/stdin ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<CONFIG
+          Host production
+            HostName $DEPLOY_HOST
+            User $DEPLOY_USER
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            BatchMode yes
+            StrictHostKeyChecking yes
+            ConnectTimeout 20
+            ServerAliveInterval 15
+          CONFIG
+      - name: Send the image and switch to it
+        run: ssh production "deploy $GITHUB_SHA" < image.tar.gz
+      - name: Warn when the files on the server are out of date
+        run: |
+          expected=$(cat server/docker-compose.yml server/deploy/deploy.sh | sha256sum | cut -d' ' -f1)
+          ssh production status | tee status.txt
+          grep -q "$expected" status.txt ||
+            echo "::warning::docker-compose.yml or deploy.sh on the server differs from this commit. See 'Update the server files' in docs/deployment.md."
+      - name: Check https://qaren.ca from outside
+        run: |
+          for attempt in $(seq 12); do
+            release=$(curl --silent --show-error --max-time 10 https://qaren.ca/api/health | jq -r .release || true)
+            if [ "$release" = "$GITHUB_SHA" ] &&
+              curl --fail --silent --show-error --max-time 10 --output /dev/null https://qaren.ca/; then
+              echo "https://qaren.ca serves $release"
+              exit 0
+            fi
+            echo "Attempt $attempt: got '$release'"
+            sleep 5
+          done
+          echo "::error::The server runs this release but https://qaren.ca does not show it. Look at Nginx, the certificate and DNS. See 'When a deployment fails' in docs/deployment.md."
+          exit 1
