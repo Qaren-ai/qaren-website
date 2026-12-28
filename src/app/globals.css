@@ -1,0 +1,197 @@
+/*
+ * Two colours carry meaning across the whole site: blue is Qaren at work, tab yellow is a
+ * person deciding. Do not use yellow for decoration.
+ */
+:root {
+  --blue: #2b4c7e;
+  --blue-bright: #3f6db3;
+  --blue-tint: #e8eff9;
+  --deep: #111f36;
+  --ink: #16243a;
+  --ink-soft: #4a5a72;
+  --paper: #f4f6fa;
+  --sheet: #ffffff;
+  --rule: #d5deeb;
+  --tab: #ffcf24;
+  --tab-tint: #fff5cf;
+  --margin-red: #c5474c;
+  --success: #1d7048;
+  --error: #b3261e;
+  --error-tint: #fdf3f2;
+
+  /* On blue and deep surfaces. */
+  --light: #ffffff;
+  --light-soft: #cbd7e8;
+  --light-rule: rgb(255 255 255 / 20%);
+
+  /* Every control: buttons, fields, switches. */
+  --control: 3.25rem;
+  --control-small: 2.75rem;
+  --control-border: #7f90a9;
+
+  --radius-small: 0.375rem;
+  --radius: 0.625rem;
+  --radius-large: 1rem;
+
+  --shadow: 0 1px 2px rgb(17 31 54 / 6%), 0 0.75rem 2rem -1rem rgb(17 31 54 / 22%);
+  --shadow-raised: 0 2rem 4rem -1.5rem rgb(17 31 54 / 50%);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fast: 150ms;
+  --normal: 260ms;
+  --slow: 500ms;
+
+  --page: 82rem;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section: clamp(4.5rem, 9vw, 8.5rem);
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-padding-top: 5.5rem;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text), sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display), serif;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+ul,
+ol,
+dl {
+  list-style: none;
+  padding: 0;
+}
+
+dd {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+svg {
+  display: block;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue-bright);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--tab);
+  color: var(--ink);
+}
+
+.wrap {
+  margin-inline: auto;
+  max-width: calc(var(--page) + 2 * var(--gutter));
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+.heading {
+  font-size: clamp(2.125rem, 4.6vw, 3.875rem);
+}
+
+.lead {
+  color: var(--ink-soft);
+  font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+  line-height: 1.5;
+  max-width: 38rem;
+}
+
+.visually-hidden {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.skip {
+  background: var(--tab);
+  border-radius: var(--radius);
+  left: var(--gutter);
+  padding: 0.75rem 1.25rem;
+  position: fixed;
+  top: 0.75rem;
+  transform: translateY(-200%);
+  z-index: 20;
+}
+
+.skip:focus {
+  transform: none;
+}
+
+main:focus {
+  outline: none;
+}

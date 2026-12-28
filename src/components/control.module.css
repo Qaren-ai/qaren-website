@@ -1,0 +1,145 @@
+.section {
+  background: var(--deep);
+  color: var(--light);
+}
+
+.section :focus-visible {
+  outline-color: var(--tab);
+}
+
+.intro {
+  align-items: end;
+  display: grid;
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.lead {
+  color: var(--light-soft);
+}
+
+.actions {
+  border-top: 1px solid var(--light-rule);
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.action {
+  align-items: center;
+  border: 0;
+  border-bottom: 1px solid var(--light-rule);
+  column-gap: 2.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem minmax(0, 1.15fr);
+  min-width: 0;
+  padding: 1.5rem 0;
+}
+
+/* A floated legend takes part in the grid. */
+.legend {
+  float: left;
+  padding: 0;
+}
+
+.name {
+  display: block;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.system {
+  color: var(--light-soft);
+}
+
+.options {
+  border: 1px solid #6f86ab;
+  border-radius: var(--radius);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  overflow: clip;
+}
+
+.option {
+  position: relative;
+}
+
+.option + .option {
+  border-left: 1px solid #6f86ab;
+}
+
+.option input {
+  appearance: none;
+  cursor: pointer;
+  height: 100%;
+  inset: 0;
+  margin: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.option input:focus-visible {
+  outline-offset: -3px;
+}
+
+.option span {
+  display: grid;
+  min-height: var(--control-small);
+  padding: 0.5rem 1.125rem;
+  place-items: center;
+  transition: background-color var(--fast) var(--ease);
+}
+
+.option input:hover:not(:disabled) + span {
+  background: #22334f;
+}
+
+.option input:checked + span {
+  background: var(--blue-bright);
+  font-weight: 600;
+}
+
+.option[data-policy='ask'] input:checked + span {
+  background: var(--tab);
+  color: var(--ink);
+}
+
+.option[data-policy='never'] input:checked + span {
+  background: var(--light);
+  color: var(--ink);
+}
+
+.option input:disabled {
+  cursor: not-allowed;
+}
+
+.option input:disabled:not(:checked) + span {
+  color: #7d8da7;
+  text-decoration: line-through;
+}
+
+/* The checked option stays above the input so its colour shows, but never takes the click. */
+.option input:checked + span,
+.option input:hover + span {
+  pointer-events: none;
+}
+
+.outcome {
+  color: var(--light-soft);
+  line-height: 1.45;
+  min-height: 2.9em;
+}
+
+@media (max-width: 64rem) {
+  .intro,
+  .action {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .action {
+    row-gap: 1rem;
+  }
+
+  .options {
+    max-width: 24rem;
+  }
+}

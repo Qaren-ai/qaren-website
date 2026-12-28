@@ -1,0 +1,650 @@
+/*
+ * Each rule describes the finished picture. The motion at the end only says how a part gets there,
+ * so the picture is complete without it.
+ */
+.scene {
+  display: grid;
+}
+
+.sheet {
+  background: var(--sheet);
+  border-radius: var(--radius);
+  box-shadow: 0 0.75rem 1.75rem -0.75rem rgb(17 31 54 / 38%);
+}
+
+.tick {
+  flex: none;
+  height: 1rem;
+  stroke: currentColor;
+  stroke-dasharray: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.25;
+  width: 1rem;
+}
+
+/* New enquiries: one name against every name the firm knows. */
+.check {
+  justify-self: center;
+  max-width: 25rem;
+  overflow: clip;
+  width: 100%;
+}
+
+.search {
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  font-weight: 600;
+  gap: 0.625rem;
+  padding: 0.75rem 1rem;
+}
+
+.search svg {
+  height: 1rem;
+  stroke: var(--blue);
+  stroke-linecap: round;
+  stroke-width: 1.75;
+  width: 1rem;
+}
+
+.names li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.375rem 1rem;
+}
+
+.names li:first-child {
+  margin-top: 0.375rem;
+}
+
+.names span {
+  color: var(--ink-soft);
+}
+
+.verdict {
+  align-items: center;
+  background: var(--blue-tint);
+  color: var(--blue);
+  display: flex;
+  font-weight: 600;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0.75rem 1rem;
+}
+
+/* Client email: the question comes in on the left, the answer writes itself on the right. */
+.mail {
+  align-items: start;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+}
+
+.incoming {
+  background: var(--blue-tint);
+  border-radius: var(--radius-large) var(--radius-large) var(--radius-large) var(--radius-small);
+  font-size: 1.1875rem;
+  padding: 1.125rem 1.5rem;
+}
+
+.from {
+  color: var(--ink-soft);
+  display: block;
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.reply {
+  border: 1px solid var(--rule);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  margin-top: 3.5rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.type {
+  display: block;
+  width: fit-content;
+}
+
+/* Consultations: a week with a few gaps in it. */
+.week {
+  display: grid;
+  gap: 0.375rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  justify-self: center;
+  max-width: 22rem;
+  padding: 1rem;
+  width: 100%;
+}
+
+.day {
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.slot {
+  background: #e9edf3;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-small);
+  height: 2.25rem;
+  position: relative;
+}
+
+.slot[data-free='true'] {
+  background: var(--sheet);
+  border-color: var(--blue-bright);
+}
+
+.booked {
+  align-items: center;
+  background: var(--blue);
+  border-radius: inherit;
+  color: var(--light);
+  display: flex;
+  font-size: 0.875rem;
+  font-weight: 600;
+  inset: -1.5px;
+  justify-content: center;
+  position: absolute;
+}
+
+/* Meeting notes: speech on top, sentences below. */
+.meeting {
+  color: var(--light);
+  display: grid;
+  gap: 1.5rem;
+}
+
+.wave {
+  align-items: center;
+  display: flex;
+  height: 5rem;
+  justify-content: space-between;
+}
+
+.wave span {
+  background: #7fa5de;
+  border-radius: 99rem;
+  height: 30%;
+  width: 0.1875rem;
+}
+
+.wave span:nth-child(3n) {
+  height: 75%;
+}
+
+.wave span:nth-child(4n + 1) {
+  height: 50%;
+}
+
+.wave span:nth-child(7n + 2) {
+  height: 100%;
+}
+
+.wave span:nth-child(5n) {
+  height: 18%;
+}
+
+.notes {
+  display: grid;
+  font-size: 1.0625rem;
+  gap: 0.5rem;
+}
+
+.notes li {
+  border-left: 2px solid #7fa5de;
+  padding-left: 0.875rem;
+}
+
+/* Retainers: a page with its blanks filled in. */
+.paper {
+  border-radius: 0.25rem;
+  justify-self: center;
+  max-width: 19rem;
+  padding: 1.75rem 1.75rem 2rem;
+  rotate: -2.5deg;
+  width: 100%;
+}
+
+.paperTitle {
+  font-family: var(--font-display), serif;
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.blank {
+  align-items: baseline;
+  color: var(--ink-soft);
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 3.75rem minmax(0, 1fr);
+  padding-top: 0.625rem;
+}
+
+.blank > span {
+  border-bottom: 1px solid var(--control-border);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.filled {
+  display: block;
+  width: fit-content;
+}
+
+/* Deposits: the same payment reported twice counts once. */
+.money {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.payment,
+.again,
+.entry {
+  align-items: baseline;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.875rem 1.125rem;
+}
+
+.payment strong,
+.again strong {
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.recorded,
+.again span,
+.entry span {
+  margin-left: auto;
+}
+
+.recorded {
+  align-items: center;
+  color: var(--success);
+  display: flex;
+  font-weight: 600;
+  gap: 0.375rem;
+}
+
+.again {
+  border-style: dashed;
+  color: var(--ink-soft);
+}
+
+.again strong {
+  text-decoration: line-through;
+}
+
+.entry {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--light);
+  font-weight: 600;
+}
+
+/* Staff questions: a short talk. */
+.chat {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.asked,
+.said {
+  font-size: 1.1875rem;
+  max-width: 27rem;
+  padding: 0.875rem 1.25rem;
+}
+
+.asked {
+  background: rgb(255 255 255 / 16%);
+  border-radius: var(--radius-large) var(--radius-large) var(--radius-small) var(--radius-large);
+  color: var(--light);
+  justify-self: end;
+}
+
+.answer {
+  display: grid;
+}
+
+.answer > * {
+  grid-area: 1 / 1;
+  justify-self: start;
+}
+
+.said {
+  border-radius: var(--radius-large) var(--radius-large) var(--radius-large) var(--radius-small);
+}
+
+.dots {
+  background: var(--sheet);
+  border-radius: 99rem;
+  display: flex;
+  gap: 0.375rem;
+  opacity: 0;
+  padding: 0.875rem 1.125rem;
+}
+
+.dots span {
+  background: var(--blue);
+  border-radius: 50%;
+  height: 0.5rem;
+  width: 0.5rem;
+}
+
+/* In a narrow card the reply goes below the question instead of beside it. */
+@container (max-width: 34rem) {
+  .mail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .incoming {
+    margin-right: 1.5rem;
+  }
+
+  .reply {
+    font-size: 0.9375rem;
+    margin: 0 0 0 1rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .incoming,
+  .asked,
+  .said {
+    font-size: 1.0625rem;
+  }
+}
+
+@container (max-width: 22rem) {
+  .payment,
+  .again {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Every rule below starts its motion, so holding it back has to win over all of them. */
+  [data-scene='waiting'] .scene * {
+    animation-play-state: paused !important;
+  }
+
+  [data-scene] :is(.typed, .filled) {
+    animation: write 500ms steps(14) 200ms both;
+  }
+
+  [data-scene] .names span {
+    animation: show 250ms 800ms both;
+  }
+
+  [data-scene] .names li {
+    animation: scan 500ms 800ms both;
+  }
+
+  [data-scene] .names li:nth-child(2),
+  [data-scene] .names li:nth-child(2) span {
+    animation-delay: 1.1s;
+  }
+
+  [data-scene] .names li:nth-child(3),
+  [data-scene] .names li:nth-child(3) span {
+    animation-delay: 1.4s;
+  }
+
+  [data-scene] .names li:nth-child(4),
+  [data-scene] .names li:nth-child(4) span {
+    animation-delay: 1.7s;
+  }
+
+  [data-scene] .verdict {
+    animation: rise 450ms var(--ease) 2.1s both;
+  }
+
+  [data-scene] .verdict .tick path {
+    animation: stroke 350ms ease-out 2.35s both;
+  }
+
+  [data-scene] .incoming {
+    animation: from-left 500ms var(--ease) both;
+  }
+
+  [data-scene] .reply {
+    animation: rise 500ms var(--ease) 600ms both;
+  }
+
+  [data-scene] .type {
+    animation: write 380ms steps(20) 950ms both;
+  }
+
+  [data-scene] .type:nth-of-type(3) {
+    animation-delay: 1.35s;
+  }
+
+  [data-scene] .type:nth-of-type(4) {
+    animation-delay: 1.75s;
+  }
+
+  [data-scene] .type:nth-of-type(5) {
+    animation-delay: 2.15s;
+  }
+
+  [data-scene] .slot[data-free='true'] {
+    animation: pop 400ms var(--ease) 500ms both;
+  }
+
+  [data-scene] .slot[data-free='true']:nth-of-type(2n) {
+    animation-delay: 750ms;
+  }
+
+  [data-scene] .slot[data-free='true']:nth-of-type(3n) {
+    animation-delay: 1s;
+  }
+
+  [data-scene] .booked {
+    animation: book 550ms var(--ease) 1.8s both;
+  }
+
+  [data-scene] .wave span {
+    animation: speak 420ms ease-in-out 5 alternate both;
+  }
+
+  [data-scene] .wave span:nth-child(2n) {
+    animation-delay: -180ms;
+  }
+
+  [data-scene] .wave span:nth-child(3n) {
+    animation-delay: 120ms;
+  }
+
+  [data-scene] .notes li {
+    animation: from-left 450ms var(--ease) 1.1s both;
+  }
+
+  [data-scene] .notes li:nth-child(2) {
+    animation-delay: 1.5s;
+  }
+
+  [data-scene] .notes li:nth-child(3) {
+    animation-delay: 1.9s;
+  }
+
+  [data-scene] .paper {
+    animation: lay 600ms var(--ease) both;
+  }
+
+  [data-scene] .blank:nth-child(2) .filled {
+    animation-delay: 800ms;
+  }
+
+  [data-scene] .blank:nth-child(3) .filled {
+    animation-delay: 1.35s;
+  }
+
+  [data-scene] .blank:nth-child(4) .filled {
+    animation-delay: 1.9s;
+  }
+
+  [data-scene] .payment {
+    animation: rise 450ms var(--ease) both;
+  }
+
+  [data-scene] .recorded {
+    animation: show 250ms 600ms both;
+  }
+
+  [data-scene] .recorded .tick path {
+    animation: stroke 350ms ease-out 650ms both;
+  }
+
+  [data-scene] .again {
+    animation: bounce 700ms var(--ease) 1.2s both;
+  }
+
+  [data-scene] .entry {
+    animation: rise 450ms var(--ease) 2.1s both;
+  }
+
+  [data-scene] .asked {
+    animation: from-right 450ms var(--ease) both;
+  }
+
+  [data-scene] .dots {
+    animation: think 1.2s 600ms both;
+  }
+
+  [data-scene] .dots span {
+    animation: dot 300ms ease-in-out 600ms 4 alternate both;
+  }
+
+  [data-scene] .dots span:nth-child(2) {
+    animation-delay: 700ms;
+  }
+
+  [data-scene] .dots span:nth-child(3) {
+    animation-delay: 800ms;
+  }
+
+  [data-scene] .said {
+    animation: pop 450ms var(--ease) 1.8s both;
+    transform-origin: 0 100%;
+  }
+}
+
+@keyframes write {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes scan {
+  40% {
+    background: #cfdef3;
+  }
+}
+
+@keyframes stroke {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+@keyframes from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-1.5rem);
+  }
+}
+
+@keyframes from-right {
+  from {
+    opacity: 0;
+    transform: translateX(1.5rem);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+
+@keyframes book {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes speak {
+  from {
+    transform: scaleY(0.25);
+  }
+}
+
+@keyframes lay {
+  from {
+    opacity: 0;
+    transform: translateY(2rem) rotate(6deg);
+  }
+}
+
+@keyframes bounce {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+
+  50% {
+    transform: translateX(0.5rem);
+  }
+
+  75% {
+    transform: translateX(-0.25rem);
+  }
+}
+
+@keyframes think {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  15%,
+  90% {
+    opacity: 1;
+  }
+}
+
+@keyframes dot {
+  from {
+    opacity: 0.3;
+  }
+}

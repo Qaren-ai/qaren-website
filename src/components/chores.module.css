@@ -1,0 +1,104 @@
+.grid {
+  column-gap: clamp(3rem, 8vw, 8rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+}
+
+.copy {
+  align-self: start;
+  display: grid;
+  gap: 1.5rem;
+  position: sticky;
+  top: 8rem;
+}
+
+/* Ruled like a legal pad, red margin included. */
+.pad {
+  --rule-height: 3.375rem;
+  background:
+    linear-gradient(
+      to right,
+      transparent 3.25rem,
+      var(--margin-red) 3.25rem calc(3.25rem + 2px),
+      transparent 0
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(var(--rule-height) - 1px),
+      var(--rule) calc(var(--rule-height) - 1px) var(--rule-height)
+    ),
+    var(--sheet);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow);
+  padding-block: var(--rule-height);
+}
+
+.chore {
+  align-items: center;
+  display: flex;
+  height: var(--rule-height);
+  padding-inline: 4.25rem 1rem;
+  position: relative;
+}
+
+.text {
+  font-size: clamp(1.0625rem, 1.75vw, 1.3125rem);
+}
+
+.chore[data-owner='qaren'] .text {
+  background: linear-gradient(var(--blue), var(--blue)) no-repeat 0 55% / 100% 2px;
+  color: var(--ink-soft);
+}
+
+.chore[data-owner='lawyer'] .text {
+  font-weight: 600;
+}
+
+.flag {
+  background: var(--tab);
+  border-radius: var(--radius-small);
+  clip-path: polygon(0 0, calc(100% - 0.625rem) 0, 100% 50%, calc(100% - 0.625rem) 100%, 0 100%);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  left: -1rem;
+  padding: 0.1875rem 1.25rem 0.1875rem 0.875rem;
+  position: absolute;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .chore[data-owner='qaren'] .text {
+      animation: cross-off linear both;
+      animation-range: entry 100% cover 48%;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes cross-off {
+  from {
+    background-size: 0% 2px;
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 56rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 3rem;
+  }
+
+  .copy {
+    position: static;
+  }
+}
+
+@media (max-width: 40rem) {
+  .pad {
+    --rule-height: 3rem;
+  }
+
+  .flag {
+    left: -0.75rem;
+  }
+}

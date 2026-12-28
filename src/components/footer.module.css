@@ -1,0 +1,38 @@
+.footer {
+  background: var(--deep);
+  color: var(--light);
+  padding-block: 3.5rem;
+}
+
+.footer :focus-visible {
+  outline-color: var(--tab);
+}
+
+.inner {
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem 4rem;
+  justify-content: space-between;
+}
+
+.line {
+  color: var(--light-soft);
+  margin-top: 0.75rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+}
+
+.links a {
+  padding-block: 0.5rem;
+  text-decoration-color: rgb(255 255 255 / 35%);
+  text-underline-offset: 0.3rem;
+}
+
+.links a:hover {
+  text-decoration-color: currentColor;
+}

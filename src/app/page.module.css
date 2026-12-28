@@ -1,0 +1,15 @@
+.article {
+  display: grid;
+  gap: 1.25rem;
+  max-width: calc(44rem + 2 * var(--gutter));
+}
+
+.article h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  margin-bottom: 1rem;
+}
+
+.article h2 {
+  font-size: 1.625rem;
+  margin-top: 1.5rem;
+}

@@ -1,0 +1,278 @@
+.intro {
+  align-items: end;
+  display: grid;
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.card {
+  --card: var(--sheet);
+  --text: var(--ink);
+  --text-soft: var(--ink-soft);
+  --edge: var(--control-border);
+  background: var(--card);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  grid-column: span 4;
+  outline: 3px solid transparent;
+  outline-offset: 3px;
+  position: relative;
+  transition: outline-color var(--normal) var(--ease);
+}
+
+.card[data-chosen='true'] {
+  outline-color: var(--blue-bright);
+}
+
+.card[data-job='enquiries'],
+.card[data-job='deposits'] {
+  grid-column: span 5;
+}
+
+.card[data-job='email'],
+.card[data-job='questions'] {
+  grid-column: span 7;
+}
+
+.card[data-job='enquiries'],
+.card[data-job='questions'] {
+  --card: var(--blue);
+  --edge: rgb(255 255 255 / 55%);
+  --text: var(--light);
+  --text-soft: #dbe5f3;
+}
+
+.card[data-job='notes'] {
+  --card: var(--deep);
+  --edge: rgb(255 255 255 / 55%);
+  --text: var(--light);
+  --text-soft: var(--light-soft);
+}
+
+.card[data-job='retainers'] {
+  --card: #d8e4f5;
+  --text-soft: #3a4a62;
+}
+
+.head {
+  align-items: center;
+  display: grid;
+  gap: 0.75rem 1rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 1.75rem 1.75rem 0;
+}
+
+.name {
+  font-size: clamp(1.5rem, 2vw, 1.75rem);
+  letter-spacing: -0.025em;
+}
+
+.does {
+  color: var(--text-soft);
+  grid-column: 1 / -1;
+  line-height: 1.5;
+  max-width: 30rem;
+}
+
+.pick {
+  align-items: center;
+  background: transparent;
+  border: 1px solid var(--edge);
+  border-radius: 99rem;
+  color: inherit;
+  display: flex;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  gap: 0.5rem;
+  justify-content: center;
+  min-height: var(--control-small);
+  min-width: 7.25rem;
+  padding: 0.5rem 1rem;
+  transition:
+    background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+  white-space: nowrap;
+}
+
+.pick:hover {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--card);
+}
+
+.pick:focus-visible {
+  outline-color: var(--text);
+}
+
+.pick[aria-pressed='true'] {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--card);
+}
+
+.pick svg {
+  height: 1rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  width: 1rem;
+}
+
+.plus {
+  transform-origin: center;
+  transition:
+    opacity var(--fast) var(--ease),
+    transform var(--normal) var(--ease);
+}
+
+.tick {
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+  transition: stroke-dashoffset var(--normal) var(--ease);
+}
+
+.pick[aria-pressed='true'] .plus {
+  opacity: 0;
+  transform: rotate(90deg);
+}
+
+.pick[aria-pressed='true'] .tick {
+  stroke-dashoffset: 0;
+}
+
+.stage {
+  align-items: center;
+  color: var(--ink);
+  container-type: inline-size;
+  display: grid;
+  flex: 1;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  min-height: 16rem;
+  padding: 1.75rem;
+}
+
+/* The tab a person signs at. It sticks out of the card, as it would out of a file. */
+.flag {
+  align-self: flex-end;
+  background: var(--tab);
+  border-radius: var(--radius-small);
+  clip-path: polygon(1rem 0, 100% 0, 100% 100%, 1rem 100%, 0 50%);
+  color: var(--ink);
+  display: grid;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  margin: 0 -0.625rem 1.5rem 1.75rem;
+  padding: 0.75rem 1.5rem 0.75rem 2rem;
+}
+
+.flag strong {
+  font-weight: 600;
+}
+
+.next {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin-top: 2rem;
+}
+
+.caption {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  margin-right: auto;
+}
+
+.status {
+  color: var(--ink-soft);
+}
+
+.status[data-ready='true'] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card[data-scene] .flag {
+    animation: flag 500ms var(--ease) 2.6s both;
+  }
+
+  .card[data-scene='waiting'] .flag {
+    animation-play-state: paused;
+  }
+
+  @supports (animation-timeline: view()) {
+    .card {
+      animation: arrive ease-out both;
+      animation-range: entry 0% entry 70%;
+      animation-timeline: view();
+    }
+
+    .card:nth-child(3n + 2) {
+      --from: 5rem;
+    }
+
+    .card:nth-child(3n) {
+      --from: 3.5rem;
+    }
+  }
+}
+
+@keyframes flag {
+  from {
+    opacity: 0;
+    transform: translateX(1.5rem);
+  }
+}
+
+@keyframes arrive {
+  from {
+    transform: translateY(var(--from, 2rem));
+  }
+}
+
+@media (max-width: 72rem) {
+  .grid .card {
+    grid-column: span 6;
+  }
+
+  .grid .card[data-job='questions'] {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 48rem) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grid .card {
+    grid-column: 1 / -1;
+  }
+
+  .head {
+    padding: 1.5rem 1.25rem 0;
+  }
+
+  .stage {
+    min-height: 14rem;
+    padding: 1.5rem 1.25rem;
+  }
+
+  .caption {
+    flex-basis: 100%;
+  }
+}

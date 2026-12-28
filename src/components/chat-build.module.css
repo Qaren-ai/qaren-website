@@ -1,0 +1,111 @@
+.section {
+  background: var(--sheet);
+}
+
+.grid {
+  align-items: center;
+  column-gap: clamp(3rem, 7vw, 7rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.copy {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.figure {
+  background:
+    radial-gradient(circle, #c9d5e6 1px, transparent 1.5px) 0 0 / 1.25rem 1.25rem,
+    var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-large);
+  margin: 0;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.message {
+  background: var(--blue);
+  border-radius: var(--radius-large) var(--radius-large) var(--radius-small) var(--radius-large);
+  color: var(--light);
+  line-height: 1.45;
+  margin-left: auto;
+  max-width: 24rem;
+  padding: 0.875rem 1.125rem;
+}
+
+.steps {
+  --gap: 1.375rem;
+  display: grid;
+  gap: var(--gap);
+  margin-top: 1.75rem;
+  max-width: 21rem;
+}
+
+.step {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: grid;
+  line-height: 1.35;
+  padding: 0.75rem 1rem;
+  position: relative;
+}
+
+.step + .step::before {
+  background: var(--blue);
+  bottom: 100%;
+  content: '';
+  height: calc(var(--gap) + 1px);
+  left: 1.5rem;
+  position: absolute;
+  transform-origin: top;
+  width: 2px;
+}
+
+.step[data-person='true'] {
+  background: var(--tab);
+  border-color: var(--tab);
+}
+
+.system {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.step[data-person='true'] .system {
+  color: var(--ink);
+}
+
+.caption {
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  margin-top: 1.25rem;
+  width: fit-content;
+}
+
+/* The steps appear one after another as the figure scrolls into view. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .step {
+      animation: build linear both;
+      animation-range: entry 40% cover 32%;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes build {
+  from {
+    transform: translateY(1.75rem) scale(0.96);
+  }
+}
+
+@media (max-width: 56rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.5rem;
+  }
+}

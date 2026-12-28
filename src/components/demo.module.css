@@ -1,0 +1,249 @@
+.section {
+  background: var(--tab);
+}
+
+.section a:focus-visible {
+  outline-color: var(--ink);
+}
+
+.grid {
+  align-items: center;
+  column-gap: clamp(3rem, 7vw, 7rem);
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+}
+
+.copy {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.copy p {
+  max-width: 28rem;
+}
+
+.title {
+  font-size: clamp(3.25rem, 7.5vw, 6.5rem);
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.lead {
+  font-size: clamp(1.1875rem, 1.6vw, 1.375rem);
+  line-height: 1.45;
+}
+
+.card {
+  background: var(--sheet);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow);
+  outline: none;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.form {
+  display: grid;
+  gap: 1.5rem;
+  overflow: clip;
+  position: relative;
+}
+
+.pair {
+  display: grid;
+  gap: 1.5rem 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.jobs {
+  border: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+.jobs legend {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  padding: 0;
+}
+
+.hint {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.chip {
+  cursor: pointer;
+  position: relative;
+}
+
+.chip input {
+  appearance: none;
+  inset: 0;
+  margin: 0;
+  outline: none;
+  position: absolute;
+}
+
+.chip span {
+  align-items: center;
+  border: 1px solid var(--control-border);
+  border-radius: 99rem;
+  display: flex;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  min-height: var(--control-small);
+  padding: 0.5rem 1rem;
+  transition:
+    background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+
+.chip:hover span {
+  border-color: var(--blue);
+}
+
+.chip input:checked + span {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--light);
+}
+
+.chip input:focus-visible + span {
+  border-color: var(--blue-bright);
+  outline: 2px solid var(--blue-bright);
+  outline-offset: 2px;
+}
+
+/* The tick makes its own room, so an unticked chip has no empty gap. */
+.chip svg {
+  height: 1rem;
+  margin-right: 0;
+  stroke: currentColor;
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  transition:
+    margin var(--normal) var(--ease),
+    stroke-dashoffset var(--normal) var(--ease),
+    width var(--normal) var(--ease);
+  width: 0;
+}
+
+.chip input:checked + span svg {
+  margin-right: 0.5rem;
+  stroke-dashoffset: 0;
+  width: 1rem;
+}
+
+.addNote {
+  background: none;
+  border: 0;
+  border-radius: var(--radius-small);
+  color: var(--blue);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  justify-self: start;
+  min-height: var(--control-small);
+  padding: 0 0.25rem;
+}
+
+.addNote:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+.note {
+  animation: reveal var(--normal) var(--ease);
+}
+
+.trap {
+  left: -100vw;
+  position: absolute;
+}
+
+.finish {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.25rem;
+}
+
+.problem {
+  color: var(--error);
+  flex: 1 1 14rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.problem:empty {
+  display: none;
+}
+
+.sent {
+  animation: reveal var(--slow) var(--ease);
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  overflow-wrap: anywhere;
+}
+
+.sent h3 {
+  font-size: 1.75rem;
+}
+
+.done {
+  height: 3.5rem;
+  margin-bottom: 0.75rem;
+  width: 3.5rem;
+}
+
+.done circle,
+.done path {
+  animation: draw var(--slow) var(--ease) both;
+  stroke: var(--blue);
+  stroke-dasharray: 1;
+  stroke-width: 5;
+}
+
+.done path {
+  animation-delay: 300ms;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@media (max-width: 56rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.5rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

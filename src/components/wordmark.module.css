@@ -1,0 +1,14 @@
+.wordmark {
+  align-items: center;
+  display: inline-flex;
+  font-size: 1.5rem;
+  font-weight: 600;
+  gap: 0.625rem;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.mark {
+  height: 1.75rem;
+  width: 1.75rem;
+}

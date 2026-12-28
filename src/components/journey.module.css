@@ -1,0 +1,175 @@
+.section {
+  background: var(--sheet);
+  overflow: clip;
+}
+
+.intro {
+  align-items: end;
+  display: grid;
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.stages {
+  --lane: clamp(4rem, 9vw, 8rem);
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+}
+
+.stage {
+  align-items: start;
+  column-gap: var(--lane);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  padding-bottom: clamp(3rem, 5vw, 4.5rem);
+  position: relative;
+}
+
+/* Each stage carries its stretch of the line and stops it at a ring, where a person decides. */
+.stage::before,
+.stage::after {
+  background: var(--rule);
+  bottom: 0;
+  content: '';
+  left: calc(50% - 1px);
+  position: absolute;
+  top: 0;
+  width: 2px;
+}
+
+.stage::after {
+  background: var(--blue);
+  transform-origin: top;
+}
+
+.stage:last-child {
+  padding-bottom: 0;
+}
+
+.stage:last-child::before,
+.stage:last-child::after {
+  bottom: auto;
+  height: 2.5rem;
+}
+
+.copy {
+  padding-top: 0.75rem;
+}
+
+.title {
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+}
+
+.work {
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+  margin-top: 0.75rem;
+  max-width: 32rem;
+}
+
+.stop {
+  max-width: 32rem;
+  position: relative;
+  z-index: 1;
+}
+
+.ring {
+  background: var(--tab);
+  border: 5px solid var(--blue);
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px var(--sheet);
+  height: 2rem;
+  left: calc(var(--lane) / -2 - 1rem);
+  position: absolute;
+  top: 1.5rem;
+  width: 2rem;
+  z-index: 1;
+}
+
+.ask {
+  background: var(--tab);
+  border-radius: var(--radius-large) var(--radius-large) 0 0;
+  line-height: 1.4;
+  padding: 1rem 1.5rem;
+}
+
+.question {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.caption {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  margin-top: 3rem;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stage::after {
+      animation: draw linear both;
+      animation-range: entry 45% cover 55%;
+      animation-timeline: view();
+    }
+
+    .stop {
+      animation: arrive ease-out both;
+      animation-range: entry 0% entry 90%;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes arrive {
+  from {
+    transform: translateY(2.5rem);
+  }
+}
+
+@media (max-width: 56rem) {
+  .intro,
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stage {
+    padding-left: 2.75rem;
+    row-gap: 1.5rem;
+  }
+
+  .stage::before,
+  .stage::after {
+    left: calc(0.875rem - 1px);
+  }
+
+  .stage:last-child::before,
+  .stage:last-child::after {
+    bottom: 0;
+    height: auto;
+  }
+
+  /* The height of the text above is unknown here, so the line is covered below the last ring. */
+  .stage:last-child .stop::before {
+    background: var(--sheet);
+    content: '';
+    inset: 2.5rem auto 0 -2.75rem;
+    position: absolute;
+    width: 1.75rem;
+  }
+
+  .copy {
+    padding-top: 0;
+  }
+
+  .ring {
+    border-width: 4px;
+    height: 1.75rem;
+    left: -2.75rem;
+    width: 1.75rem;
+  }
+}
