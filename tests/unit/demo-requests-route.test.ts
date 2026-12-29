@@ -83,6 +83,13 @@ describe('POST /api/demo-requests', () => {
     })
   })
 
+  it('sends one email to every address in the setting, however the commas are typed', async () => {
+    vi.stubEnv('DEMO_REQUEST_TO', ' first@example.test,second@example.test , ')
+    expect((await send(VALID)).status).toBe(200)
+    expect(resend).toHaveBeenCalledTimes(1)
+    expect(emailSent().to).toEqual(['first@example.test', 'second@example.test'])
+  })
+
   it('keeps a request whose list of jobs it does not know', async () => {
     expect((await send({ ...VALID, jobs: ['renamed-since'] })).status).toBe(200)
     expect(emailSent().text).toContain('Jobs: None picked')
@@ -90,6 +97,7 @@ describe('POST /api/demo-requests', () => {
 
   it.each([
     ['is not configured', () => vi.stubEnv('RESEND_API_KEY', '')],
+    ['has no address to go to', () => vi.stubEnv('DEMO_REQUEST_TO', ' , ')],
     ['refuses the email', () => resend.mockResolvedValue(new Response('{}', { status: 422 }))],
     ['cannot be reached', () => resend.mockRejectedValue(new TypeError('fetch failed'))],
   ])('says so instead of losing the request when email %s', async (_, arrange) => {

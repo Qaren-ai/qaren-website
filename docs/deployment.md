@@ -60,13 +60,13 @@ cp -n .env.example .env && chmod 600 .env
 nano .env
 ```
 
-| Setting             | Value                                  |
-| ------------------- | -------------------------------------- |
-| `RESEND_API_KEY`    | The key from part 1                    |
-| `DEMO_REQUEST_FROM` | `Qaren website <website@qaren.ca>`     |
-| `DEMO_REQUEST_TO`   | The inbox that should receive requests |
+| Setting             | Value                                                             |
+| ------------------- | ----------------------------------------------------------------- |
+| `RESEND_API_KEY`    | The key from part 1                                               |
+| `DEMO_REQUEST_FROM` | `Qaren website <website@qaren.ca>`                                |
+| `DEMO_REQUEST_TO`   | Who receives requests, such as `one@example.com, two@example.com` |
 
-Write the values without quotes. Then check the ports and the script:
+Write the values without quotes. Everyone in `DEMO_REQUEST_TO` gets the same email and sees the other addresses. Then check the ports and the script:
 
 ```bash
 ss -ltn | grep -E ':(3400|3401)\b' || echo "both ports are free"
