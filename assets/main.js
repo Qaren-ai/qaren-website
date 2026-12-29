@@ -171,3 +171,9 @@ $('again').addEventListener('click', () => { showFlow(); $('yes').focus({ preven
   text('ai-where', PLACES[i].where);
   text('ai-note', PLACES[i].note);
 }));
+
+// The address is put together here so that it is not in the page's source, where spam bots collect it.
+const address = ['nima', 'lexaren.com'].join('@');
+const mail = el('a', address);
+mail.href = 'mailto:' + address + '?subject=Qaren%20demo';
+$('email').replaceChildren(mail);
