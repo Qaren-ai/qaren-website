@@ -10,6 +10,7 @@ Plain HTML, CSS and JavaScript. There is no build step.
 | `assets/styles.css` | Styles |
 | `assets/main.js` | The clickable flows, sample chat and on-premise switch. Edit the sample flows in `FLOWS` |
 | `assets/fonts/` | Funnel Display and Funnel Sans, under the SIL Open Font License |
+| `privacy.html`, `terms.html` | Privacy policy and terms, served at `/privacy` and `/terms` |
 | `404.html` | Page shown for a wrong address |
 | `CNAME` | The domain GitHub Pages serves. Do not delete |
 
